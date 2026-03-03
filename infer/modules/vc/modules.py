@@ -214,6 +214,8 @@ class VC:
                 if os.path.exists(file_index)
                 else "Index not used."
             )
+            print("DEBUG vc_single output:", type(audio_opt), None if audio_opt is None else audio_opt.shape)
+
             return (
                 "Success.\n%s\nTime:\nnpy: %.2fs, f0: %.2fs, infer: %.2fs."
                 % (index_info, *times),
