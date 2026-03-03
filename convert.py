@@ -29,7 +29,7 @@ os.environ["index_root"] = f"{BASE_DIR}/assets/indices"
 os.environ["rmvpe_root"] = BASE_DIR
 os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "1"
 
-input_folder = os.getenv('VOICES_INPUT_FOLDER')
+input_folder = os.getenv("VOICES_INPUT_FOLDER")
 
 model = modelname.capitalize()
 index_path = f"{os.environ['index_root']}/{model}_Pig.index"
@@ -74,7 +74,7 @@ config.device = "cpu"
 vc = VC(config)
 
 # load your model weights and pipeline
-vc.get_vc(model_file, 0, 0.33)   # <- this sets self.net_g and self.pipeline
+vc.get_vc(model_file, 0, 0.33)  # <- this sets self.net_g and self.pipeline
 
 status_msg, (out_sr, out_audio) = vc.vc_single(
     sid=0,

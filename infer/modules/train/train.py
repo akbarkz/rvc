@@ -233,9 +233,7 @@ def run(rank, n_gpus, hps, logger: logging.Logger):
                 )  ##测试不加载优化器
             else:
                 logger.info(
-                    net_g.load_state_dict(
-                        torch.load(hps.pretrainG, map_location="cpu")
-                    )
+                    net_g.load_state_dict(torch.load(hps.pretrainG, map_location="cpu"))
                 )  ##测试不加载优化器
         if hps.pretrainD != "":
             if rank == 0:
@@ -248,9 +246,7 @@ def run(rank, n_gpus, hps, logger: logging.Logger):
                 )
             else:
                 logger.info(
-                    net_d.load_state_dict(
-                        torch.load(hps.pretrainD, map_location="cpu")
-                    )
+                    net_d.load_state_dict(torch.load(hps.pretrainD, map_location="cpu"))
                 )
 
     scheduler_g = torch.optim.lr_scheduler.ExponentialLR(

@@ -4,6 +4,7 @@ from fairseq import checkpoint_utils
 
 import torch.serialization
 import fairseq.data.dictionary
+
 torch.serialization.add_safe_globals([fairseq.data.dictionary.Dictionary])
 
 

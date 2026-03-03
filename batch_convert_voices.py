@@ -6,6 +6,7 @@ Reads voices.json and runs convert module for each entry.
 Environment variables:
 - VOICES_INPUT_FOLDER: Folder containing voices.json and other folders/files
 """
+
 import json
 import os
 import subprocess
@@ -15,7 +16,7 @@ from pathlib import Path
 
 def main():
     # Get paths from environment variables
-    input_folder = os.getenv('VOICES_INPUT_FOLDER')
+    input_folder = os.getenv("VOICES_INPUT_FOLDER")
 
     if not input_folder:
         print("Error: VOICES_INPUT_FOLDER environment variable not set")
@@ -23,7 +24,7 @@ def main():
         sys.exit(1)
 
     # Construct path to JSON file
-    json_path = Path(input_folder) / 'voices.json'
+    json_path = Path(input_folder) / "voices.json"
 
     if not json_path.exists():
         print(f"Error: voices.json not found at {json_path}")
@@ -31,10 +32,10 @@ def main():
 
     # Parse JSON file
     print(f"Reading voices from: {json_path}")
-    with open(json_path, 'r', encoding='utf-8') as f:
+    with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    voices = data.get('voices', [])
+    voices = data.get("voices", [])
 
     if not voices:
         print("No voices found in JSON file")
@@ -48,8 +49,8 @@ def main():
     fail_count = 0
 
     for i, voice in enumerate(voices, 1):
-        file = voice.get('file')
-        model = voice.get('model')
+        file = voice.get("file")
+        model = voice.get("model")
 
         if not file:
             print(f"[{i}/{len(voices)}] Skipping entry with missing 'file' field.")
@@ -57,16 +58,15 @@ def main():
             continue
 
         if model:
-            print(
-                f"[{i}/{len(voices)}] Converting '{file}' using model '{model}'...")
+            print(f"[{i}/{len(voices)}] Converting '{file}' using model '{model}'...")
 
             # Run the convert command
             try:
                 result = subprocess.run(
-                    ['python', '-m', 'convert', model, file],
+                    ["python", "-m", "convert", model, file],
                     capture_output=True,
                     text=True,
-                    cwd=Path(__file__).parent  # Run from script directory
+                    cwd=Path(__file__).parent,  # Run from script directory
                 )
 
                 if result.returncode == 0:
@@ -86,11 +86,13 @@ def main():
         else:
             print(f"[{i}/{len(voices)}] Copying '{file}' without converting...")
             try:
-                src_path = Path(input_folder) / "Дыбыстар" / (file + '.m4a')
-                dest_path = Path(input_folder) / "Дыбыстар" / "converted" / (file + '.m4a')
+                src_path = Path(input_folder) / "Дыбыстар" / (file + ".m4a")
+                dest_path = (
+                    Path(input_folder) / "Дыбыстар" / "converted" / (file + ".m4a")
+                )
                 dest_path.parent.mkdir(parents=True, exist_ok=True)
-                with open(src_path, 'rb') as src_file:
-                    with open(dest_path, 'wb') as dest_file:
+                with open(src_path, "rb") as src_file:
+                    with open(dest_path, "wb") as dest_file:
                         dest_file.write(src_file.read())
                 print("✓ Copied successfully")
                 success_count += 1
@@ -108,5 +110,5 @@ def main():
     print(f"Total: {len(voices)}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

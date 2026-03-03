@@ -15,12 +15,16 @@ for filename in os.listdir(folder):
         # ffmpeg command
         cmd = [
             "ffmpeg",
-            "-y",                 # overwrite if exists
-            "-i", input_path,     # input file
-            "-ar", "48000",       # resample to 48 kHz
-            "-ac", "1",           # mono
-            "-acodec", "pcm_s16le",  # WAV format
-            output_path
+            "-y",  # overwrite if exists
+            "-i",
+            input_path,  # input file
+            "-ar",
+            "48000",  # resample to 48 kHz
+            "-ac",
+            "1",  # mono
+            "-acodec",
+            "pcm_s16le",  # WAV format
+            output_path,
         ]
 
         print(f"Converting {filename} → {output_name}")
